@@ -1,0 +1,180 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private Pay, Plain Words — Onchain Privacy Made Easy</title>
+<meta name="description" content="See who can see your payment, then practise a private payment in plain words. A bilingual interactive demo for the AnomaPay track. Simulation only.">
+<style>
+:root{--bg:#0b0e14;--card:#141a26;--line:#26314a;--txt:#eef2ff;--mut:#9fb0d0;--acc:#ff4d6d;--acc2:#ffb020;--ok:#2ee6a8;--bad:#ff6b6b;--r:16px}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(900px 500px at 80% -10%,#3a1030,transparent),var(--bg);color:var(--txt)}
+a{color:#8fd0ff}button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.wrap{max-width:1080px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:.2px}.logo span{color:var(--acc)}
+.lang button,.pill{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.lang button[aria-pressed=true],.pill[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.hero{padding:44px 0 10px}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.05;margin:8px 0}
+.hero p{color:var(--mut);max-width:720px;font-size:18px}
+.badge{display:inline-block;background:#2a1420;border:1px solid #6b2438;color:#ffb3c2;border-radius:999px;padding:4px 12px;font-size:13px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:13px 20px;font-weight:700;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+section{margin:34px 0}h2{font-size:clamp(24px,4vw,34px);margin:0 0 6px}.sub{color:var(--mut);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card h3{margin:0 0 10px}.pub{border-top:4px solid var(--bad)}.priv{border-top:4px solid var(--ok)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}.row:last-child{border:0}
+.yes{color:var(--bad);font-weight:700}.no{color:var(--ok);font-weight:700}.some{color:var(--acc2);font-weight:700}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.verdict{background:#101826;border-left:4px solid var(--acc2);padding:14px 16px;border-radius:10px;margin-top:14px}
+label{display:block;margin:12px 0 4px;color:var(--mut);font-size:14px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0e1420;color:var(--txt);font:inherit}
+.steps{display:flex;gap:6px;margin:14px 0}.steps i{flex:1;height:6px;border-radius:99px;background:var(--line)}.steps i.on{background:var(--acc)}
+.receipt{background:#f7f3e8;color:#1c2433;border-radius:12px;padding:18px;font-family:ui-monospace,Menlo,monospace;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.scen{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}@media(max-width:760px){.scen{grid-template-columns:1fr}}
+.scen .card button{margin-top:10px}
+footer{color:var(--mut);border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px}
+.sim{background:#241a08;border:1px solid #6b5316;color:#ffd98a;border-radius:10px;padding:10px 14px;margin:14px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px;z-index:9}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header><div class="logo">Private Pay, <span>Plain Words</span></div>
+<div class="lang" role="group" aria-label="Language"><button id="len" aria-pressed="true">English</button> <button id="lzh" aria-pressed="false">中文</button></div></header>
+
+<main id="main">
+<div class="hero">
+<span class="badge" data-i="badge"></span>
+<h1 data-i="h1"></h1><p data-i="hero"></p>
+<div class="cta"><a class="btn" href="#see" data-i="cta1"></a><a class="btn ghost" href="#try" data-i="cta2"></a>
+<a class="btn ghost" href="https://anomapay.app" target="_blank" rel="noopener">AnomaPay ↗</a></div>
+<div class="sim" role="note" data-i="sim"></div>
+</div>
+
+<section id="see"><h2 data-i="s1"></h2><p class="sub" data-i="s1sub"></p>
+<div class="pills" id="views" role="group" aria-label="Viewer perspective"></div>
+<div class="grid">
+<div class="card pub"><h3 data-i="pub"></h3><div id="pubRows"></div></div>
+<div class="card priv"><h3 data-i="priv"></h3><div id="privRows"></div></div>
+</div><div class="verdict" id="verdict" aria-live="polite"></div></section>
+
+<section id="try"><h2 data-i="s2"></h2><p class="sub" data-i="s2sub"></p>
+<div class="card">
+<div class="steps" aria-hidden="true"><i id="st1" class="on"></i><i id="st2"></i><i id="st3"></i></div>
+<div id="w1">
+<label for="who" data-i="who"></label><input id="who" value="Maya (friend)">
+<label for="amt" data-i="amt"></label><input id="amt" type="number" min="1" value="120">
+<label for="why" data-i="why"></label><select id="why"></select>
+<p><button class="btn" id="next1" data-i="next"></button></p></div>
+<div id="w2" hidden><h3 data-i="check"></h3><div id="checkRows"></div>
+<p><button class="btn ghost" id="back1" data-i="back"></button> <button class="btn" id="send" data-i="send"></button></p></div>
+<div id="w3" hidden><h3 data-i="done"></h3>
+<label for="aud" data-i="aud"></label><select id="aud"></select>
+<div class="receipt" id="receipt" aria-live="polite"></div>
+<p><button class="btn ghost" id="copy" data-i="copy"></button> <button class="btn" id="again" data-i="again"></button></p></div>
+</div></section>
+
+<section><h2 data-i="s3"></h2><p class="sub" data-i="s3sub"></p><div class="scen" id="scen"></div></section>
+
+<section><h2 data-i="s4"></h2><div class="card"><p data-i="learn"></p>
+<p><a href="https://anomapay.app" target="_blank" rel="noopener">anomapay.app</a> ·
+<a href="https://docs.anomapay.app" target="_blank" rel="noopener">docs.anomapay.app</a> ·
+<a href="https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon" target="_blank" rel="noopener">BNB Privacy Hackathon</a></p></div></section>
+</main>
+<footer data-i="foot"></footer>
+</div>
+<script>
+const T={
+en:{badge:"BNB Privacy Hackathon · AnomaPay track: Onchain Privacy Made Easy",
+h1:"Your payment tells a story. Choose who gets to read it.",
+hero:"On a public chain, anyone can see who you paid, how much, and when — forever. AnomaPay's promise is “private payments made easy”. This page shows, in plain words, what changes — then lets you practise a private payment in 60 seconds.",
+cta1:"See who can see you ↓",cta2:"Try a private payment",
+sim:"⚠ Simulation only: no wallet is connected, no real money moves, no gas is paid. Amounts and people are made up for learning.",
+s1:"1 · Who can see this payment?",s1sub:"Same payment: you send 120 USDT to Maya. Pick a viewer — watch what each one learns.",
+pub:"🌐 Public transfer (normal onchain)",priv:"🔒 With private payment (AnomaPay-style)",
+s2:"2 · Practise a private payment",s2sub:"Three steps, plain words. Before you “send”, the page tells you exactly who will see what.",
+who:"Who are you paying?",amt:"Amount (USDT, pretend)",why:"What is it for?",next:"Next: check who sees what →",
+check:"Before you send — who sees what?",back:"← Back",send:"Send privately (simulated)",
+done:"✅ Done. Now choose who may see the receipt.",aud:"Show receipt to…",copy:"Copy receipt",again:"Practise again",
+s3:"3 · Four everyday stories",s3sub:"Tap a story to load it into the practice above.",
+s4:"Learn more",learn:"AnomaPay is live on BNB Chain with the tagline “Private payments made easy” — hold, gift and pay confidentially. This demo teaches the idea; the real product is at the links below. Selective disclosure (showing a receipt only to an auditor or tax office) is shown here as a design concept, not a claim about a specific AnomaPay feature.",
+foot:"Built with LLM assistance for the BNB Chain Privacy Hackathon (AnomaPay track). Simulation only — not financial advice, not affiliated with Anoma. Privacy descriptions are simplified for learning; check AnomaPay docs for exact guarantees.",
+fields:["Who sent it","Who received it","Amount","Time","Your other payments & balance clues","What it was for"],
+views:{stranger:"👀 A stranger",employer:"💼 Your employer",hacker:"🦹 A hacker",maya:"🙂 Maya (receiver)"},
+// [public, private] per field: 2=sees,1=partial,0=hidden ; verdict
+data:{
+stranger:{p:[2,2,2,2,2,1],v:[0,0,0,0,0,0],t:"A stranger with a block explorer learns your salary, your rent and your habits. Privately, they learn nothing about this payment."},
+employer:{p:[2,2,2,2,2,1],v:[0,0,0,0,0,0],t:"Your employer already knows your salary — but a public chain also shows what you do with it afterwards. Private payment keeps your life yours."},
+hacker:{p:[2,2,2,2,2,1],v:[0,0,0,0,0,0],t:"Hackers pick targets from public balances. If nobody can see what you hold or receive, you stop looking like a target."},
+maya:{p:[2,2,2,2,2,2],v:[2,2,2,2,0,2],t:"Maya still sees what she needs: who paid her and how much. Privacy hides you from the crowd — not from the person you pay."}},
+labels:["Hidden","Partly visible","Fully visible"],
+whys:["Gift","Salary / payroll","Rent","Subscription","AI agent paying for a service"],
+auds:["Nobody (keep it private)","Maya only","Auditor / tax office (selective disclosure)"],
+checkRows:(w,a)=>[["Maya sees",`${a} USDT from you`],["Everyone else sees","Nothing about this payment"],["Public chain shows","No sender, receiver or amount in plain view*"],["You keep","A receipt you can choose to show later"]],
+receipt:(w,a,why,aud)=>`PRIVATE PAYMENT RECEIPT (SIMULATION)\n------------------------------\nTo: ${w}\nAmount: ${a} USDT\nFor: ${why}\nShown to: ${aud}\n${aud.startsWith("Nobody")?"Details stay with you only.":aud.startsWith("Maya")?"Maya can confirm she was paid.\nYour other payments stay hidden.":"Auditor sees this payment only —\nnot your whole history. (Selective disclosure)"}\n*Simplified demo. See AnomaPay docs\nfor exact privacy guarantees.`,
+scen:[["💼 Payroll","“Everyone at work can look up my salary.”","Pay staff privately; each person sees only their own pay.","Salary / payroll",2500,"Team member"],
+["🎁 A gift","“A surprise gift shouldn't announce its price.”","Gift privately — the receiver sees the gift, the crowd sees nothing.","Gift",120,"Maya (friend)"],
+["🔁 Subscriptions","“My monthly payments map my whole life.”","Recurring private payments don't build a public profile of you.","Subscription",15,"Streaming service"],
+["🤖 AI agents","“My agent pays for APIs all day — in public.”","Agents can pay for services without broadcasting your strategy or budget.","AI agent paying for a service",3,"API provider"]],
+load:"Load into practice ↑",copied:"Copied ✓"},
+zh:{badge:"BNB 隐私黑客松 · AnomaPay 赛道：让链上隐私更易用",
+h1:"你的每笔付款都在讲故事。你来选谁能读。",
+hero:"在公开链上，谁都能看到你付给了谁、付了多少、什么时候付——而且永远可查。AnomaPay 的主张是「让私密支付变简单」。这一页用大白话讲清差别，再让你 60 秒练一笔私密付款。",
+cta1:"看看谁能看到你 ↓",cta2:"练一笔私密付款",
+sim:"⚠ 仅为模拟：不连钱包、不动真钱、不付 gas。金额与人物均为教学虚构。",
+s1:"1 · 谁能看到这笔付款？",s1sub:"同一笔付款：你转 120 USDT 给 Maya。选一个旁观者，看他能了解到什么。",
+pub:"🌐 公开转账（普通链上）",priv:"🔒 私密支付（AnomaPay 式）",
+s2:"2 · 练一笔私密付款",s2sub:"三步，大白话。点「发送」之前，页面先讲清谁能看到什么。",
+who:"付给谁？",amt:"金额（USDT，模拟）",why:"用途？",next:"下一步：确认谁能看到什么 →",
+check:"发送前确认——谁能看到什么？",back:"← 返回",send:"私密发送（模拟）",
+done:"✅ 完成。现在选择谁可以看凭证。",aud:"把凭证给…看",copy:"复制凭证",again:"再练一次",
+s3:"3 · 四个日常故事",s3sub:"点一个故事，载入上面的练习。",
+s4:"了解更多",learn:"AnomaPay 已上线 BNB Chain，主张「Private payments made easy（让私密支付变简单）」——保密地持有、赠礼与付款。本演示讲清概念，真实产品见下方链接。选择性披露（只给审计/税务看凭证）在此为设计概念演示，不代表 AnomaPay 的具体功能承诺。",
+foot:"本作品由 LLM 辅助制作，参加 BNB Chain 隐私黑客松（AnomaPay 赛道）。仅为模拟——非投资建议，与 Anoma 无隶属关系。隐私描述为教学简化版，确切保证以 AnomaPay 文档为准。",
+fields:["谁付的","谁收的","金额","时间","你的其他付款与余额线索","用途"],
+views:{stranger:"👀 路人",employer:"💼 你的雇主",hacker:"🦹 黑客",maya:"🙂 Maya（收款人）"},
+data:{
+stranger:{p:[2,2,2,2,2,1],v:[0,0,0,0,0,0],t:"路人打开区块浏览器，就能知道你的工资、房租和习惯。私密支付下，他对这笔付款一无所知。"},
+employer:{p:[2,2,2,2,2,1],v:[0,0,0,0,0,0],t:"雇主本来就知道你的工资——但公开链还会暴露你之后怎么花。私密支付让你的生活归你自己。"},
+hacker:{p:[2,2,2,2,2,1],v:[0,0,0,0,0,0],t:"黑客按公开余额挑目标。没人看得到你持有和收到多少，你就不再像个靶子。"},
+maya:{p:[2,2,2,2,2,2],v:[2,2,2,2,0,2],t:"Maya 仍能看到她需要的：谁付的、付了多少。隐私是躲开人群，不是躲开你付款的对象。"}},
+labels:["看不到","部分可见","完全可见"],
+whys:["赠礼","工资","房租","订阅","AI agent 付服务费"],
+auds:["谁都不给（保持私密）","只给 Maya","审计/税务（选择性披露）"],
+checkRows:(w,a)=>[["Maya 看到",`你付的 ${a} USDT`],["其他所有人看到","关于这笔付款的任何信息都看不到"],["公开链显示","发送方、接收方、金额均不明文可见*"],["你保留","一张可自行决定给谁看的凭证"]],
+receipt:(w,a,why,aud)=>`私密付款凭证（模拟）\n------------------------------\n收款人：${w}\n金额：${a} USDT\n用途：${why}\n可见范围：${aud}\n${aud.startsWith("谁都")?"细节只留在你手里。":aud.startsWith("只给")?"Maya 可确认已收款。\n你的其他付款仍隐藏。":"审计方只看到这一笔——\n看不到你的全部历史。（选择性披露）"}\n*教学简化演示。确切隐私保证\n以 AnomaPay 文档为准。`,
+scen:[["💼 发工资","「同事都能查到我的工资。」","私密发薪；每人只看到自己的那份。","工资",2500,"团队成员"],
+["🎁 送礼","「惊喜礼物不该自报价格。」","私密赠礼——收礼人看到礼物，围观者什么都看不到。","赠礼",120,"Maya（朋友）"],
+["🔁 订阅","「每月付款拼出了我的全部生活。」","私密的定期付款不会拼出你的公开画像。","订阅",15,"流媒体服务"],
+["🤖 AI agent","「我的 agent 整天在公开付 API 费。」","Agent 可付服务费而不广播你的策略与预算。","AI agent 付服务费",3,"API 服务商"]],
+load:"载入练习 ↑",copied:"已复制 ✓"}};
+let lang="en",view="stranger";
+const $=id=>document.getElementById(id);
+function rows(el,vals){el.innerHTML=T[lang].fields.map((f,i)=>`<div class="row"><span>${f}</span><span class="${vals[i]==2?'yes':vals[i]==1?'some':'no'}">${vals[i]==2?'👁 ':vals[i]==1?'◐ ':'🔒 '}${T[lang].labels[vals[i]]}</span></div>`).join("")}
+function render(){
+ document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T[lang][e.dataset.i]);
+ $("len").setAttribute("aria-pressed",lang==="en");$("lzh").setAttribute("aria-pressed",lang==="zh");
+ $("views").innerHTML=Object.keys(T[lang].views).map(k=>`<button class="pill" data-v="${k}" aria-pressed="${k===view}">${T[lang].views[k]}</button>`).join("");
+ document.querySelectorAll("#views .pill").forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+ const d=T[lang].data[view];rows($("pubRows"),d.p);rows($("privRows"),d.v);$("verdict").textContent=d.t;
+ const wv=$("why").selectedIndex,av=$("aud").selectedIndex;
+ $("why").innerHTML=T[lang].whys.map(w=>`<option>${w}</option>`).join("");$("why").selectedIndex=Math.max(0,wv);
+ $("aud").innerHTML=T[lang].auds.map(w=>`<option>${w}</option>`).join("");$("aud").selectedIndex=Math.max(0,av);
+ $("scen").innerHTML=T[lang].scen.map((s,i)=>`<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p><p>${s[2]}</p><button class="btn ghost" data-s="${i}">${T[lang].load}</button></div>`).join("");
+ document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const s=T[lang].scen[b.dataset.s];
+   $("who").value=s[5];$("amt").value=s[4];$("why").selectedIndex=T[lang].whys.indexOf(s[3]);
+   step(1);document.getElementById("try").scrollIntoView({behavior:"smooth"})});
+ updateReceipt();
+}
+function step(n){[1,2,3].forEach(i=>{$("w"+i).hidden=i!==n;$("st"+i).className=i<=n?"on":""})}
+function updateReceipt(){if(!$("w3").hidden||true)
+ $("receipt").textContent=T[lang].receipt($("who").value||"—",$("amt").value||0,$("why").value,$("aud").value||T[lang].auds[0])}
+$("len").onclick=()=>{lang="en";render()};$("lzh").onclick=()=>{lang="zh";render()};
+$("next1").onclick=()=>{$("checkRows").innerHTML=T[lang].checkRows($("who").value,$("amt").value)
+ .map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");step(2)};
+$("back1").onclick=()=>step(1);
+$("send").onclick=()=>{step(3);updateReceipt()};
+$("again").onclick=()=>step(1);
+$("aud").onchange=updateReceipt;
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("receipt").textContent);$("copy").textContent=T[lang].copied}catch(e){}};
+render();
+</script></body></html>
