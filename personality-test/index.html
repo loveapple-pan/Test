@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>测测你的隐藏人格｜20题性格测试</title>
+<meta name="description" content="20道题，2分钟，生成你的专属隐藏人格结果卡。AI孤勇者出品，娱乐测试。">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#211a2e;--muted:#6f6782;--pink:#ff5c8a;--violet:#7c5cff;--cyan:#22c7c9;--yellow:#ffc94d;--card:#fff}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#171126;min-height:100dvh}
+.bg{position:fixed;inset:0;overflow:hidden;background:radial-gradient(600px 500px at 15% 0%,#5b2ea6 0,transparent 60%),radial-gradient(600px 500px at 90% 20%,#a12b5e 0,transparent 55%),radial-gradient(700px 600px at 50% 110%,#0f5f6b 0,transparent 60%),#171126}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;animation:float 9s ease-in-out infinite}
+.b1{width:180px;height:180px;left:-40px;top:12%;background:var(--pink)}
+.b2{width:120px;height:120px;right:6%;top:8%;background:var(--yellow);animation-delay:-3s}
+.b3{width:150px;height:150px;right:-30px;bottom:14%;background:var(--cyan);animation-delay:-6s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+@media(prefers-reduced-motion:reduce){.blob{animation:none}}
+.wrap{position:relative;max-width:520px;margin:0 auto;padding:20px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:13px;opacity:.92;margin:4px 2px 14px}
+.logo{font-weight:800;letter-spacing:.06em}.logo b{color:var(--yellow)}
+.panel{background:rgba(255,255,255,.97);border-radius:28px;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.kicker{display:inline-block;background:#fff0f4;color:#d93a6b;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+h1{font-size:40px;line-height:1.12;margin:16px 0 10px;letter-spacing:-.02em}
+h1 .hl{background:linear-gradient(90deg,var(--pink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:16px;line-height:1.65;margin:0 0 18px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.meta span{background:#f3f0ff;border:1px solid #e3dcff;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.btn{display:block;width:100%;border:0;cursor:pointer;border-radius:18px;padding:17px 18px;font-size:18px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--pink),var(--violet));box-shadow:0 12px 26px rgba(255,92,138,.35)}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid #e8e2f5;box-shadow:none;font-size:16px;padding:14px}
+.btn+.btn{margin-top:12px}
+.note{font-size:12px;color:#9a92ad;text-align:center;margin-top:14px;line-height:1.6}
+.hidden{display:none!important}
+.progress{height:10px;background:#eee9fb;border-radius:99px;overflow:hidden;margin:6px 0 8px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));border-radius:99px;transition:width .35s}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:700}
+.q{font-size:24px;line-height:1.4;font-weight:800;margin:18px 0 18px;min-height:68px}
+.opts{display:grid;gap:12px}
+.opt{text-align:left;border:2px solid #e8e2f5;background:#fff;border-radius:18px;padding:16px;font-size:16px;line-height:1.5;cursor:pointer;color:var(--ink);display:flex;gap:12px;align-items:flex-start}
+.opt .k{flex:0 0 30px;height:30px;border-radius:10px;background:#f3f0ff;display:grid;place-items:center;font-weight:800;color:var(--violet)}
+.opt:hover,.opt.sel{border-color:var(--pink);background:#fff6f8}
+.back{margin-top:16px;background:none;border:0;color:var(--muted);font-size:14px;cursor:pointer;padding:8px 2px}
+/* result card */
+.rcard{border-radius:26px;overflow:hidden;color:#fff;background:linear-gradient(160deg,#2a1650,#6d28a8 45%,#d93a6b);padding:26px 22px 22px;position:relative}
+.rcard:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,201,77,.35);right:-90px;top:-90px}
+.rcard:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(34,199,201,.35);left:-70px;bottom:-70px}
+.rcard>*{position:relative;z-index:1}
+.rk{font-size:13px;letter-spacing:.18em;opacity:.9;font-weight:700}
+.rtitle{font-size:42px;font-weight:900;line-height:1.15;margin:10px 0 6px}
+.rsub{font-size:17px;line-height:1.6;opacity:.96;margin:0 0 16px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tags span{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);padding:6px 11px;border-radius:999px;font-size:13px;font-weight:700}
+.dim{margin:12px 0}
+.dim .row{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px}
+.track{height:10px;background:rgba(255,255,255,.28);border-radius:99px;overflow:hidden}
+.fill{height:100%;background:#fff;border-radius:99px}
+.rfoot{display:flex;justify-content:space-between;align-items:end;margin-top:18px;font-size:12px;opacity:.92;line-height:1.5}
+.match{font-size:30px;font-weight:900}
+.desc{background:#faf8ff;border:1px solid #e8e2f5;border-radius:18px;padding:16px;line-height:1.75;font-size:15px;margin:16px 0}
+.desc b{color:#d93a6b}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#211a2e;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:9;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:380px){h1{font-size:34px}.rtitle{font-size:36px}.q{font-size:21px}}
+/* 禁止双击放大与文字选中复制 */
+html{touch-action:manipulation;-ms-touch-action:manipulation}
+body{touch-action:manipulation}
+*,*::before,*::after{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+img{-webkit-user-drag:none}
+/* 点击顺畅 */
+.opt,.btn,.back{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.opt{transition:border-color .12s,background .12s,transform .08s}
+.opt:active{transform:scale(.99);border-color:var(--pink);background:#fff6f8}
+.btn:active{transform:scale(.985)}
+textarea[data-allow-copy]{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
+
+/* ===== 全机型适配：小屏/刘海屏/平板/桌面/横屏 ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;min-height:100svh;min-height:100dvh;overflow-x:hidden}
+button{font-family:inherit}
+.wrap{width:100%;padding-top:max(20px,env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:max(40px,calc(env(safe-area-inset-bottom) + 24px))}
+h1{font-size:clamp(32px,9vw,44px)}
+.rtitle{font-size:clamp(32px,9vw,44px);word-break:break-word}
+.q{font-size:clamp(20px,5.5vw,25px)}
+.panel{padding:clamp(20px,5vw,28px) clamp(16px,5vw,24px)}
+.btn,.opt{min-height:52px}
+.opt{align-items:center}
+img{max-width:100%}
+.toast{width:max-content;max-width:calc(100vw - 32px);white-space:normal;text-align:center;line-height:1.5;bottom:max(26px,calc(env(safe-area-inset-bottom) + 16px))}
+@media(max-width:360px){.wrap{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}.meta span{font-size:12px;padding:7px 10px}.btn{font-size:17px}.desc,.sec{font-size:14px}}
+@media(min-width:768px){.wrap{max-width:620px}.panel{border-radius:32px}}
+@media(min-width:1200px){.wrap{max-width:640px}}
+@media(orientation:landscape) and (max-height:500px){.wrap{max-width:680px;padding-top:12px}h1{font-size:32px}.q{min-height:0}.blob{display:none}}
+/* 保存兜底：内嵌图片长按存相册（不跳转页面） */
+.saveOverlay{position:fixed;inset:0;z-index:50;background:rgba(10,6,20,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
+.saveOverlay p{color:#fff;font-size:16px;font-weight:700;text-align:center;line-height:1.6;margin:0}
+.saveOverlay img{width:min(88vw,420px);max-height:68dvh;object-fit:contain;border-radius:18px;-webkit-touch-callout:default!important;-webkit-user-select:none!important;user-select:none!important}
+.saveOverlay .btn{width:min(88vw,420px)}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<main class="wrap">
+  <div class="top"><div class="logo">AI <b>孤勇者</b> · 测测</div><div>隐藏人格研究所</div></div>
+
+  <section id="home" class="panel">
+    <span class="kicker">✦ 每天一个性格测试</span>
+    <h1>测测你的<br><span class="hl">隐藏人格</span></h1>
+    <p class="sub">表面上的你，和深夜里真正的你，可能完全是两个人。20道题，生成只属于你的专属结果卡。</p>
+    <div class="meta"><span>20 道题</span><span>约 2 分钟</span><span>8 种隐藏人格</span><span>结果卡可保存</span></div>
+    <button class="btn" id="startBtn">开始测试 →</button>
+    <p class="note">凭第一感觉选，别想太久，那样最准。<br>娱乐测试，不作心理诊断。</p>
+  </section>
+
+  <section id="quiz" class="panel hidden" aria-live="polite">
+    <div class="qmeta"><span id="qStep">第 1 / 20 题</span><span id="qDim"></span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="q" id="qText"></div>
+    <div class="opts" id="opts"></div>
+    <button class="back" id="backBtn">← 上一题</button>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="rcard" id="rcard">
+      <div class="rk">你的隐藏人格是</div>
+      <div class="rtitle" id="rTitle"></div>
+      <p class="rsub" id="rSub"></p>
+      <div class="tags" id="rTags"></div>
+      <div id="rDims"></div>
+      <div class="rfoot"><div>AI孤勇者 · 隐藏人格研究所<br>测测你的隐藏人格</div><div style="text-align:right">匹配度<div class="match" id="rMatch"></div></div></div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="desc" id="rDesc" style="margin-top:0"></div>
+      <button class="btn" id="saveBtn">保存结果卡图片</button>
+            <button class="btn ghost" id="shareBtn">复制分享文案和链接</button>
+      <button class="btn ghost" id="againBtn">再测一次</button>
+      <p class="note">保存后发小红书 / 朋友圈，看看朋友测出什么。<br>娱乐测试，结果仅供开心。</p>
+    </div>
+  </section>
+</main>
+<div class="saveOverlay hidden" id="saveOverlay" role="dialog" aria-label="保存结果卡"><p id="saveHint">长按图片，选择「存储到照片」即可保存到相册</p><img id="saveImg" data-allow-save="1" alt="隐藏人格结果卡"><button class="btn ghost" id="saveClose" type="button">关闭</button></div>
+<div class="toast" id="toast"></div>
+<canvas id="poster" width="1080" height="1440" class="hidden"></canvas>
+
+<script>
+/* 防双击/双指放大靠 viewport + touch-action:manipulation，不拦截 touchend（拦截会吞掉快速点击）；
+   防选中复制保留，但放行分享兜底输入框 */
+["dblclick","gesturestart"].forEach(function(ev){
+  document.addEventListener(ev,function(e){e.preventDefault();},{passive:false});
+});
+["selectstart","copy","cut","contextmenu"].forEach(function(ev){
+  document.addEventListener(ev,function(e){
+    var t=e.target,a=document.activeElement;
+    var ok=(t&&t.closest&&t.closest("[data-allow-copy],[data-allow-save]"))||(a&&a.hasAttribute&&a.hasAttribute("data-allow-copy"));
+    if(!ok)e.preventDefault();
+  },{passive:false});
+});
+
+"use strict";
+/* 4 dimensions, 5 questions each = 20. Option scores 0..3 (low->high on that dimension). */
+const DIMS=[
+ {id:"social",name:"社交能量",low:"独处充电",high:"人群发光"},
+ {id:"action",name:"行动力",low:"谋定后动",high:"说干就干"},
+ {id:"sense",name:"情绪感知",low:"理性冷静",high:"细腻共情"},
+ {id:"explore",name:"探索欲",low:"安稳熟悉",high:"好奇冒险"}
+];
+const Q=[
+ // social
+ {d:0,t:"周末终于空出来了，你最想？",o:["关机躺平，谁也别找我","约一两个熟人吃顿饭","去热闹的地方逛逛","组个局，把朋友都叫来"]},
+ {d:0,t:"聚会上来了很多陌生人，你通常？",o:["找个角落默默观察","跟认识的人待在一起","慢慢就能聊起来","很快和大家打成一片"]},
+ {d:0,t:"朋友突然说“出来玩”，你？",o:["先找理由推掉","看心情，熟人才去","大概率会去","立刻换衣服出门"]},
+ {d:0,t:"你恢复能量的方式是？",o:["一个人待着最舒服","和亲近的人聊聊天","出门走走看看人","热闹一场才满血"]},
+ {d:0,t:"在群聊里，你是？",o:["潜水看大家聊","偶尔冒泡","经常参与话题","气氛组组长就是我"]},
+ // action
+ {d:1,t:"有个新想法冒出来，你会？",o:["先记下来，以后再说","查查资料再决定","先做个小尝试","立刻动手开干"]},
+ {d:1,t:"deadline 还剩三天，你？",o:["先列计划慢慢推进","按节奏稳步做","有点紧迫感了","越到最后效率越高"]},
+ {d:1,t:"想买的东西有点贵，你？",o:["纠结很久最后放弃","比价研究好几天","喜欢就咬牙买","下单，快乐不能等"]},
+ {d:1,t:"遇到难题卡住了，你？",o:["先放一放想清楚","拆开一步步解决","边试边改","先冲一版再说"]},
+ {d:1,t:"别人说“这事很难”，你？",o:["那算了，不冒险","评估一下再决定","想试试看","难才有意思，干"]},
+ // sense
+ {d:2,t:"朋友语气有点不对，你？",o:["没太注意","过后才反应过来","很快察觉到","立刻问他怎么了"]},
+ {d:2,t:"看电影时，你容易？",o:["分析剧情逻辑","偶尔被打动","经常代入主角","哭点笑点全中"]},
+ {d:2,t:"做决定时你更靠？",o:["数据和利弊","理性为主","感觉占一半","直觉说了算"]},
+ {d:2,t:"别人夸你一句，你会？",o:["听听就过","表面淡定心里开心","开心一整天","立刻想回夸对方"]},
+ {d:2,t:"深夜睡不着，你在想？",o:["明天的安排","复盘今天的事","各种情绪翻涌","脑子里演小剧场"]},
+ // explore
+ {d:3,t:"去一个陌生城市旅行，你？",o:["提前做好详细攻略","订好酒店随缘逛","挑几个想去的地方","走到哪算哪"]},
+ {d:3,t:"菜单上有没吃过的菜，你？",o:["点熟悉的保险","看看别人点什么","愿意尝一口","必须点来试试"]},
+ {d:3,t:"生活一成不变时，你？",o:["挺好，安心","偶尔想换换","需要新鲜感","立刻折腾点新花样"]},
+ {d:3,t:"刷到一个新技能视频，你？",o:["看看就好","收藏以后学","跟着试两下","马上买工具开练"]},
+ {d:3,t:"你对未知的态度是？",o:["能避则避","谨慎靠近","好奇但留后路","未知就是惊喜"]}
+];
+/* 8 archetypes keyed by top-2 dimensions signature */
+const TYPES={
+ "0,1":{n:"燃系小太阳",s:"你一出现，气氛就自动升温，行动力还拉满。",tags:["气氛担当","说干就干","快乐源泉"],d:"你天生自带感染力，<b>想到就做、做了就热闹</b>。朋友低落时第一个想到的就是你。隐藏面：热闹散场后，你其实也需要一点安静回血，别把自己耗空。"},
+ "0,2":{n:"暖心树洞",s:"大家都爱跟你说心里话，因为你真的懂。",tags:["共情力强","温柔可靠","朋友港湾"],d:"你对情绪特别敏锐，<b>不用对方开口就知道他不对劲</b>。隐藏面：你照顾了所有人，却常常忘了照顾自己，记得把温柔留一份给自己。"},
+ "0,3":{n:"好奇探险家",s:"世界这么大，你的清单永远列不完。",tags:["好奇心爆棚","爱折腾","新鲜感猎手"],d:"你对未知有天然的兴奋感，<b>新地方、新玩法、新朋友全都想试</b>。隐藏面：三分钟热度不是缺点，是你筛选真爱的速度。"},
+ "1,2":{n:"温柔行动派",s:"不声不响，却把事情一件件做成了。",tags:["靠谱","细腻","闷声干大事"],d:"你既能感知别人，又能落地执行，<b>是团队里最让人安心的那种人</b>。隐藏面：你很少喊累，但其实你也想被夸一句“辛苦了”。"},
+ "1,3":{n:"野路子梦想家",s:"想法天马行空，关键是你真敢落地。",tags:["敢想敢干","不走寻常路","创造力强"],d:"别人还在想，你已经在做了，<b>试错对你来说是乐趣不是成本</b>。隐藏面：偶尔停下来复盘，你会跑得更远。"},
+ "2,3":{n:"浪漫观察者",s:"你眼里的世界，比别人多一层滤镜。",tags:["细腻浪漫","想象力丰富","氛围感"],d:"你能从日常里看出故事，<b>一片晚霞都能让你想很多</b>。隐藏面：你的敏感是天赋，保护好它，别让粗糙的人磨平。"},
+ "low":{n:"安静蓄力者",s:"不争不抢，你有自己的节奏和主场。",tags:["沉稳","独立","后劲十足"],d:"你不爱凑热闹，但<b>一旦认定一件事，耐力惊人</b>。隐藏面：你不是没能量，你只是把能量留给了真正重要的事。"},
+ "high":{n:"全能发光体",s:"社交、行动、感知、探索，你样样在线。",tags:["能量满格","全能选手","自带光环"],d:"你几乎没有短板，<b>走到哪都是焦点</b>。隐藏面：发光也需要充电，允许自己偶尔“不营业”。"}
+};
+let cur=0,advancing=false;const ans=new Array(Q.length).fill(-1);
+const $=id=>document.getElementById(id);
+function show(id){["home","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo(0,0)}
+function render(){
+ const q=Q[cur];
+ $("qStep").textContent="第 "+(cur+1)+" / "+Q.length+" 题";
+ $("qDim").textContent=DIMS[q.d].name;
+ $("bar").style.width=(cur/Q.length*100)+"%";
+ $("qText").textContent=q.t;
+ $("backBtn").style.visibility=cur===0?"hidden":"visible";
+ const box=$("opts");box.innerHTML="";
+ q.o.forEach((t,i)=>{
+  const b=document.createElement("button");b.className="opt"+(ans[cur]===i?" sel":"");
+  b.innerHTML='<span class="k">'+"ABCD"[i]+'</span><span></span>';
+  b.lastChild.textContent=t;
+  b.type="button";b.onclick=()=>{if(advancing)return;advancing=true;ans[cur]=i;box.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");setTimeout(()=>{advancing=false;if(cur<Q.length-1){cur++;render()}else finish()},90)};
+  box.appendChild(b);
+ });
+}
+function scores(){
+ const s=[0,0,0,0],c=[0,0,0,0];
+ Q.forEach((q,i)=>{s[q.d]+=ans[i];c[q.d]++});
+ return s.map((v,i)=>Math.round(v/(c[i]*3)*100)); // 0..100
+}
+function pickType(sc){
+ const order=sc.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]);
+ if(order[0][0]>=78&&order[3][0]>=62)return TYPES.high;
+ if(order[0][0]<=45)return TYPES.low;
+ const key=[order[0][1],order[1][1]].sort((a,b)=>a-b).join(",");
+ return TYPES[key]||TYPES.low;
+}
+let lastResult=null;
+function finish(){
+ const sc=scores(),ty=pickType(sc);
+ const spread=Math.max(...sc)-Math.min(...sc);
+ const match=Math.min(99,86+Math.round(spread/4));
+ lastResult={sc,ty,match};
+ $("rTitle").textContent=ty.n;
+ $("rSub").textContent=ty.s;
+ $("rMatch").textContent=match+"%";
+ $("rTags").innerHTML=ty.tags.map(t=>"<span>#"+t+"</span>").join("");
+ $("rDims").innerHTML=DIMS.map((d,i)=>
+  '<div class="dim"><div class="row"><span>'+d.name+' · '+(sc[i]>=50?d.high:d.low)+'</span><span>'+sc[i]+'</span></div>'+
+  '<div class="track"><div class="fill" style="width:'+sc[i]+'%"></div></div></div>').join("");
+ const top=sc.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]),bot=top[top.length-1];
+ const lucky=[["蜜桃粉","7"],["天空蓝","3"],["柠檬黄","9"],["薄荷绿","5"]][top[0][1]];
+ $("rDesc").innerHTML=ty.d+
+ '<br><br><b>✨ 你的高光时刻：</b>'+DIMS[top[0][1]].name+'拉满时，你最容易被看见、被喜欢，也最容易把事情做成。'+
+ '<br><b>🌑 容易内耗的点：</b>'+DIMS[bot[1]].name+'相对内敛，硬撑这一面最耗电，能躲就躲、能借力就借力。'+
+ '<br><b>💗 相处说明书：</b>夸你要具体，约你要提前，冷落你最伤人；给你回应，你能回馈双倍热情。'+
+ '<br><b>💼 赚钱模式：</b>把'+DIMS[top[0][1]].name+'变成服务或内容，别只用爱发电，你的特质本身就值钱。'+
+ '<br><b>🍀 今日幸运：</b>幸运色 '+lucky[0]+' · 幸运数字 '+lucky[1]+' · 适合主动联系一个很久没聊的人。'+
+ '<br><b>🌱 本周小任务：</b>做一件平时不会做的小事，并把结果发出来，你会收到意想不到的反馈。';
+ show("result");
+ preparePosterFile();
+}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+function shareText(){
+ if(!lastResult)return"";
+ const{ty,match}=lastResult;
+ return "我测出隐藏人格是「"+ty.n+"」匹配度"+match+"%！"+ty.s+" 你也来测测你的隐藏人格 👉 20题2分钟"+(pageLink()?" "+pageLink():"");
+}
+/* Poster 1080x1440 (3:4) drawn on canvas, no external assets */
+function drawPoster(){
+ const{sc,ty,match}=lastResult,c=$("poster"),x=c.getContext("2d");
+ const g=x.createLinearGradient(0,0,1080,1440);
+ g.addColorStop(0,"#2a1650");g.addColorStop(.5,"#6d28a8");g.addColorStop(1,"#d93a6b");
+ x.fillStyle=g;x.fillRect(0,0,1080,1440);
+ x.globalAlpha=.35;x.fillStyle="#ffc94d";x.beginPath();x.arc(980,90,300,0,7);x.fill();
+ x.fillStyle="#22c7c9";x.beginPath();x.arc(60,1350,240,0,7);x.fill();x.globalAlpha=1;
+ x.fillStyle="#fff";x.textAlign="left";
+ x.font="700 40px sans-serif";x.fillText("✦ 你的隐藏人格是",80,150);
+ x.font="900 118px sans-serif";x.fillText(ty.n,76,300);
+ x.font="400 46px sans-serif";
+ wrap(x,ty.s,80,390,920,66);
+ let y=560;
+ x.font="700 38px sans-serif";
+ ty.tags.forEach(t=>{const w=x.measureText("#"+t).width+48;
+   x.globalAlpha=.25;x.fillStyle="#fff";roundRect(x,80,y-44,w,64,32);x.fill();x.globalAlpha=1;
+   x.fillStyle="#fff";x.fillText("#"+t,104,y);y+=92;});
+ y+=30;
+ DIMS.forEach((d,i)=>{
+   x.font="700 40px sans-serif";x.fillStyle="#fff";
+   x.fillText(d.name+" · "+(sc[i]>=50?d.high:d.low),80,y);
+   x.textAlign="right";x.fillText(String(sc[i]),1000,y);x.textAlign="left";
+   x.globalAlpha=.3;x.fillStyle="#fff";roundRect(x,80,y+24,920,26,13);x.fill();x.globalAlpha=1;
+   roundRect(x,80,y+24,920*sc[i]/100,26,13);x.fill();
+   y+=128;
+ });
+ x.font="400 36px sans-serif";x.globalAlpha=.92;
+ x.fillText("AI孤勇者 · 隐藏人格研究所",80,1330);
+ x.fillText("测测你的隐藏人格 · 20题2分钟",80,1384);
+ x.globalAlpha=1;x.textAlign="right";x.font="900 72px sans-serif";
+ x.fillText(match+"%",1000,1360);x.textAlign="left";
+ return c;
+}
+function roundRect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function wrap(x,text,a,b,maxW,lh){let line="",yy=b;for(const ch of text){if(x.measureText(line+ch).width>maxW){x.fillText(line,a,yy);line=ch;yy+=lh}else line+=ch}if(line)x.fillText(line,a,yy)}
+$("startBtn").onclick=()=>{cur=0;ans.fill(-1);show("quiz");render()};
+$("backBtn").onclick=()=>{if(cur>0){cur--;render()}};
+$("againBtn").onclick=()=>{cur=0;ans.fill(-1);posterBlob=null;posterFile=null;posterDataUrl="";hideSaveOverlay();show("home")};
+
+/* ===== 保存 / 分享：全机型适配，点击不跳转 =====
+   桌面：直接下载；手机浏览器：系统分享面板点「存储图像/保存到相册」存入相册
+   （iOS/Android 网页均无静默写相册接口，这是系统唯一正道）；
+   微信/小红书/App内置浏览器无分享能力时：页内显示图片长按保存，绝不跳转到图片页。 */
+function pageLink(){return /^https?:$/.test(location.protocol)?location.href.split("#")[0]:""}
+async function copyText(txt){
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt);return true}}catch(e){}
+  try{
+    var ta=document.createElement("textarea");
+    ta.setAttribute("data-allow-copy","1");ta.value=txt;ta.readOnly=true;
+    ta.style.cssText="position:fixed;left:0;top:0;opacity:0";
+    document.body.appendChild(ta);ta.focus();ta.select();
+    if(ta.setSelectionRange)ta.setSelectionRange(0,txt.length);
+    var ok=document.execCommand&&document.execCommand("copy");
+    ta.remove();return !!ok;
+  }catch(e){return false}
+}
+function downloadBlob(blob,filename){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+}
+function deviceInfo(){
+  var ua=navigator.userAgent||"";
+  var isIPad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var isIOS=/iPhone|iPod/.test(ua)||isIPad;
+  var isAndroid=/Android/.test(ua);
+  var inApp=/MicroMessenger|QQ\/|Weibo|xiaohongshu|XHS|DingTalk|AlipayClient|Bytedance|Aweme|FBAN|FBAV|Instagram|Line\//i.test(ua);
+  var isDesktop=!isIOS&&!isAndroid;
+  return {ua:ua,isIOS:isIOS,isAndroid:isAndroid,isIPad:isIPad,inApp:inApp,isDesktop:isDesktop,isMobile:isIOS||isAndroid};
+}
+let posterBlob=null,posterFile=null,posterDataUrl="",saving=false;
+function posterName(){return "hidden-personality.jpg"}
+function preparePosterFile(){
+  try{
+    var c=drawPoster();
+    /* JPEG 体积小、相册/分享兼容最好（PNG 在部分安卓/内置浏览器分享易失败） */
+    var url=c.toDataURL("image/jpeg",0.94);
+    if(!url||url.length<100)url=c.toDataURL("image/png");
+    posterDataUrl=url;
+    var bin=atob(url.split(",")[1]),arr=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+    var type=url.indexOf("image/png")>=0?"image/png":"image/jpeg";
+    posterBlob=new Blob([arr],{type:type});
+    posterFile=(typeof File!=="undefined")?new File([posterBlob],posterName(),{type:type}):null;
+    return posterFile;
+  }catch(e){posterBlob=null;posterFile=null;posterDataUrl="";return null}
+}
+function canSharePoster(){
+  try{
+    if(!posterFile||!navigator.share)return false;
+    if(navigator.canShare)return navigator.canShare({files:[posterFile]});
+    return true; /* 老安卓 Chrome 无 canShare，尝试 share，失败再兜底 */
+  }catch(e){return false}
+}
+function showSaveOverlay(){
+  var ov=$("saveOverlay"),img=$("saveImg"),hint=$("saveHint"),d=deviceInfo();
+  if(!ov||!img||!posterDataUrl)return false;
+  img.src=posterDataUrl;
+  if(hint)hint.textContent=d.isIOS?"长按图片，选择「存储到照片」即可保存到相册":"长按图片，选择「保存图片」即可保存到相册";
+  ov.classList.remove("hidden");
+  return true;
+}
+function hideSaveOverlay(){var ov=$("saveOverlay");if(ov)ov.classList.add("hidden")}
+async function savePosterDirect(){
+  if(saving)return;saving=true;
+  try{
+    if(!posterFile)preparePosterFile();
+    var d=deviceInfo();
+    /* 1) 桌面：点击直接下载到本地，不弹分享 */
+    if(d.isDesktop&&posterBlob){downloadBlob(posterBlob,posterName());toast("图片已保存到本地");return}
+    /* 2) 手机浏览器：同步调起系统分享（须在点击手势内），点「存储图像」进相册 */
+    if(canSharePoster()){
+      try{await navigator.share({files:[posterFile]});toast("完成啦，去相册看看吧");return}
+      catch(e){if(e&&e.name==="AbortError")return; /* 分享失败落到长按兜底，不跳转 */}
+    }
+    /* 3) 内置浏览器/无分享：页内长按保存，绝不用 download 跳转图片页 */
+    if(showSaveOverlay())return;
+    if(posterBlob&&!d.isIOS){downloadBlob(posterBlob,posterName());toast("图片已保存");return}
+    toast("保存失败，请截图保存结果卡");
+  }finally{saving=false}
+}
+$("saveBtn").onclick=savePosterDirect;
+if($("saveClose"))$("saveClose").onclick=hideSaveOverlay;
+if($("saveOverlay"))$("saveOverlay").addEventListener("click",function(e){if(e.target===this)hideSaveOverlay()});
+$("shareBtn").onclick=async function(){
+  var ok=await copyText(shareText());
+  toast(ok?"分享文案和链接已复制":"复制失败，请截图分享");
+};
+/* expose for automated tests */
+window.__test={copyText,shareText,pageLink,savePosterDirect,preparePosterFile,canSharePoster,deviceInfo,showSaveOverlay,hideSaveOverlay,Q,DIMS,TYPES,scores,pickType,get ans(){return ans}};
+</script>
+</body>
+</html>
